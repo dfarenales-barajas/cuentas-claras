@@ -1,37 +1,71 @@
-# CuentasClaras – Control de cartera para tiendas
+# MANUAL DEL USUARIO
+## CuentasClaras – Sistema de control de cartera para tiendas comerciales
 
-**Autor del desarrollo y adaptación:** Daniel Felipe Arenales Barajas  
-**Proyecto académico:** Universidad Nacional Abierta y a Distancia (UNAD)
+### 1. Introducción
 
-## Descripción
-CuentasClaras es un prototipo web adaptable para apoyar el control de clientes, ventas a crédito (fiados), abonos y saldos pendientes en una tienda comercial. La interfaz fue reconstruida y adaptada como una versión independiente para publicación estática.
+CuentasClaras es una aplicación web diseñada para facilitar la administración y el control de cartera en pequeños establecimientos comerciales. Permite registrar clientes, gestionar créditos o fiados, controlar abonos y consultar los saldos pendientes.
 
-## Funcionalidades
-- Panel de resumen con cartera pendiente, clientes y abonos.
-- Registro y búsqueda de clientes.
-- Definición de cupo máximo de crédito.
-- Registro de fiados y abonos con validaciones.
-- Prevención de documentos duplicados y de abonos superiores a la deuda.
-- Historial por cliente y listado general de movimientos.
-- Exportación de movimientos a CSV.
-- Diseño adaptable a computadores, tabletas y móviles.
+Este manual explica el funcionamiento de las principales herramientas del sistema y orienta al usuario en su utilización.
 
-## Tecnologías
-HTML5, CSS3 y JavaScript (ES6). No requiere instalación de dependencias ni servidor backend para ejecutar la demostración.
+### 2. Objetivo del sistema
 
-## Ejecución local
-Abre `index.html` en un navegador moderno. Para probarlo como sitio, también puedes ejecutar un servidor estático local desde esta carpeta, por ejemplo `python -m http.server 8000`, y visitar `http://localhost:8000`.
+Facilitar el control de las cuentas por cobrar de una tienda comercial mediante una plataforma sencilla, organizada y adaptable a diferentes dispositivos.
 
-## Publicación en GitHub Pages
-1. Crea un repositorio nuevo en GitHub, por ejemplo `cuentasclaras-daniel`.
-2. Sube `index.html`, `styles.css`, `app.js` y este `README.md` a la raíz del repositorio.
-3. En el repositorio abre **Settings → Pages**.
-4. En **Build and deployment**, selecciona **Deploy from a branch**.
-5. Selecciona la rama `main` y la carpeta `/ (root)`, y guarda.
-6. Espera a que GitHub Pages genere la dirección pública del sitio.
+### 3. Acceso al sistema
 
-## Alcance y limitaciones
-Esta entrega es un prototipo frontend para demostración académica. Los datos se almacenan en `localStorage` del navegador utilizado: no se sincronizan entre dispositivos, no hay cuentas reales ni autenticación de usuarios, y borrar los datos del navegador puede eliminarlos. No debe utilizarse para administrar información personal o financiera real. Para un despliegue productivo se requiere un backend, una base de datos, autenticación y controles de seguridad.
+1. Abrir el navegador web (Google Chrome, Microsoft Edge o Firefox).
+2. Ingresar a la dirección web de CuentasClaras.
+3. Esperar a que cargue la página principal.
+4. Utilizar las opciones disponibles en el menú de navegación.
 
-## Base de trabajo y adaptación
-El proyecto se elaboró tomando como referencia la estructura y el propósito funcional del repositorio de CuentasClaras compartido para la actividad. La interfaz y la lógica de esta versión estática se reescribieron y adaptaron para que pueda ejecutarse en GitHub Pages, que no ejecuta aplicaciones Java/Spring Boot ni bases de datos PostgreSQL.
+### 4. Funcionalidades principales
+
+**4.1. Panel principal**
+
+Permite visualizar un resumen general de la actividad comercial, incluyendo estadísticas relacionadas con clientes, créditos, abonos y saldos pendientes.
+
+**4.2. Gestión de clientes**
+
+Permite consultar y administrar la información de los clientes registrados en el sistema.
+
+El usuario puede:
+- Registrar nuevos clientes.
+- Consultar clientes existentes.
+- Buscar clientes por nombre.
+- Revisar la información asociada a cada cliente.
+
+**4.3. Gestión de créditos y fiados**
+
+Permite llevar el control de los productos o valores entregados a crédito a los clientes.
+
+Se puede consultar el valor de las cuentas pendientes y realizar seguimiento a las obligaciones de cada cliente.
+
+**4.4. Registro de abonos**
+
+Permite registrar los pagos parciales realizados por los clientes, actualizando los valores pendientes de sus respectivas cuentas.
+
+**4.5. Historial de movimientos**
+
+Facilita la consulta de los movimientos registrados, permitiendo realizar seguimiento a los créditos y pagos efectuados.
+
+**4.6. Exportación de información**
+
+El sistema dispone de una opción para exportar información en formato CSV, facilitando su consulta y organización en herramientas como Microsoft Excel.
+
+### 5. Recomendaciones de uso
+
+- Verificar los datos antes de registrar una operación.
+- Mantener actualizada la información de los clientes.
+- Registrar oportunamente los abonos recibidos.
+- Consultar periódicamente los saldos pendientes.
+- Conservar copias de seguridad de la información importante.
+
+### 6. Consideraciones importantes
+
+La versión publicada mediante GitHub Pages utiliza almacenamiento local del navegador (LocalStorage) para conservar los datos de demostración.
+
+Esto significa que la información no se sincroniza automáticamente entre diferentes dispositivos o navegadores. Tampoco cuenta con autenticación de usuarios ni una base de datos centralizada en esta versión.
+
+### 7. Conclusión
+
+CuentasClaras proporciona una herramienta digital para organizar y consultar las cuentas por cobrar de pequeños establecimientos comerciales, contribuyendo a mejorar el seguimiento de los créditos y los pagos realizados por los clientes.

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CuentasClaras: prototipo para administrar clientes, ventas a crédito, abonos y cartera de una tienda comercial.">
+  <meta name="theme-color" content="#102d46"><title>CuentasClaras | Control de cartera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <a class="brand" href="#inicio"><span class="brand-icon">CC</span><span>Cuentas<strong>Claras</strong><small>CONTROL DE CARTERA</small></span></a>
+    <div class="store-card"><div class="store-avatar">T</div><div><b id="storeLabel">Mi tienda</b><small>Espacio de trabajo local</small></div></div>
+    <div class="nav-label">MENÚ PRINCIPAL</div>
+    <button class="nav-link active" data-page="dashboard"><span>▦</span> Resumen</button>
+    <button class="nav-link" data-page="clients"><span>♙</span> Clientes</button>
+    <button class="nav-link" data-page="movements"><span>↔</span> Movimientos</button>
+    <div class="sidebar-bottom"><div class="privacy-note">🔒 Tus datos de demostración se guardan en este navegador.</div><button class="nav-link" id="storeSettings">⚙ Configuración</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">GESTIÓN COMERCIAL</div><h1 id="pageTitle">Resumen general</h1></div><div class="top-actions"><span class="today" id="todayLabel"></span><button class="icon-button" id="exportBtn" title="Exportar datos CSV">⇩</button><div class="user-chip"><span class="user-avatar">D</span><span><b id="userLabel">Administrador</b><small>Responsable</small></span></div></div></header>
+    <section id="dashboardPage" class="page active">
+      <div class="welcome"><div><div class="eyebrow light">TU NEGOCIO, EN ORDEN</div><h2>Una visión clara de tu cartera.</h2><p>Administra los créditos, registra abonos y consulta los saldos de tus clientes.</p></div><button class="button button-light" id="quickAdd">＋ Nuevo cliente</button></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon green">$</div><div><small>Cartera pendiente</small><strong id="totalBalance">$0</strong><em>Saldo por recuperar</em></div></article>
+        <article class="stat-card"><div class="stat-icon blue">♙</div><div><small>Clientes registrados</small><strong id="totalClients">0</strong><em>En tu directorio</em></div></article>
+        <article class="stat-card"><div class="stat-icon violet">↙</div><div><small>Abonos registrados</small><strong id="totalPayments">$0</strong><em>Acumulado histórico</em></div></article>
+        <article class="stat-card"><div class="stat-icon amber">◷</div><div><small>Clientes con saldo</small><strong id="clientsWithDebt">0</strong><em>Requieren seguimiento</em></div></article>
+      </div>
+      <div class="content-grid"><section class="panel"><div class="panel-heading"><div><h3>Clientes recientes</h3><p>Resumen de los últimos registros.</p></div><button class="text-button" data-goto="clients">Ver directorio →</button></div><div id="recentClients"></div></section>
+      <section class="panel side-panel"><div class="panel-heading"><div><h3>Actividad reciente</h3><p>Últimos movimientos de cartera.</p></div></div><div id="recentActivity" class="activity-list"></div></section></div>
+      <div class="disclaimer">Prototipo académico: la información se almacena localmente en el navegador. No utilices datos personales reales ni información financiera sensible.</div>
+    </section>
+    <section id="clientsPage" class="page"><div class="section-heading"><div><h2>Directorio de clientes</h2><p>Consulta los saldos y administra los cupos de crédito.</p></div><button class="button button-primary" id="addClientBtn">＋ Agregar cliente</button></div><section class="panel"><div class="toolbar"><label class="search-box">⌕ <input id="clientSearch" placeholder="Buscar por nombre, documento o teléfono..."></label><span id="clientCount" class="muted"></span></div><div id="clientsTable"></div></section></section>
+    <section id="movementsPage" class="page"><div class="section-heading"><div><h2>Historial de movimientos</h2><p>Registro cronológico de fiados y abonos realizados.</p></div></div><section class="panel"><div class="toolbar"><label class="search-box">⌕ <input id="movementSearch" placeholder="Buscar cliente o descripción..."></label><select id="movementFilter"><option value="all">Todos los movimientos</option><option value="FIADO">Solo fiados</option><option value="ABONO">Solo abonos</option></select></div><div id="movementsTable"></div></section></section>
+  </main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">CUENTASCLARAS</div><h2 id="modalTitle">Nuevo registro</h2></div><button class="icon-button" id="closeModal" aria-label="Cerrar">×</button></div><div id="modalBody"></div></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
